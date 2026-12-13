@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto duran las faltas de medicamentos en España?</title>
+<meta name="description" content="Histórico abierto de los problemas de suministro de medicamentos en España: cuánto duran, si se cumplen las fechas anunciadas y qué falta hoy.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2300794a' d='M5 1h6v4h4v6h-4v4H5v-4H1V5h4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cabecera">
+  <a class="marca" href="./">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v4h4v6h-4v4H5v-4H1V5h4z"/></svg>
+    Radar de desabastecimientos
+  </a>
+  <nav aria-label="Secciones"><a href="#fechas">Fechas</a><a href="#buscar">Buscar</a><a href="#datos">Datos</a></nav>
+</header>
+
+<main>
+  <section class="portada" aria-labelledby="titulo">
+    <h1 id="titulo">¿Cuánto duran las faltas de medicamentos?</h1>
+    <p id="respuesta" class="respuesta">Cargando los datos…</p>
+    <p id="resumen"></p>
+    <p class="nota">Aquí una falta es cualquier problema de suministro que publica la AEMPS, también cuando aún quedan unidades. Cada tamaño de envase cuenta por separado.</p>
+  </section>
+
+  <section id="duracion" aria-labelledby="titulo-duracion">
+    <h2 id="titulo-duracion">De cada 100 faltas, cuántas siguen abiertas</h2>
+    <div id="grafico" class="grafico"></div>
+    <details>
+      <summary>Ver las cifras en una tabla</summary>
+      <table><thead><tr><th scope="col">Días desde el inicio</th><th scope="col">Siguen abiertas</th></tr></thead><tbody id="tabla"></tbody></table>
+    </details>
+    <h3>Por qué no basta con hacer la media</h3>
+    <p id="sesgo"></p>
+    <p class="nota">La cifra junta todos los medicamentos y no predice qué pasará con uno concreto. El método está explicado en <a href="https://github.com/zamora16/radar-desabastecimientos#cuánto-dura-una-falta">el repositorio</a>.</p>
+  </section>
+
+  <section id="fechas" aria-labelledby="titulo-fechas">
+    <h2 id="titulo-fechas">¿Se cumplen las fechas de fin anunciadas?</h2>
+    <p id="cumplimiento"></p>
+    <p id="movidas" class="nota"></p>
+  </section>
+
+  <section id="datos" aria-labelledby="titulo-datos">
+    <h2 id="titulo-datos">Datos abiertos</h2>
+    <p>La web oficial deja de mostrar las faltas seis meses después de resolverse. Aquí se guarda una copia diaria <span id="desde"></span> y no se borra nada.</p>
+    <ul class="descargas">
+      <li><a href="episodios.csv" download>episodios.csv</a>: cada falta, con su inicio, su fin y la fecha anunciada.</li>
+      <li><a href="cambios.csv" download>cambios.csv</a>: qué ha cambiado cada día, incluidos los retrasos.</li>
+    </ul>
+    <p><a href="https://github.com/zamora16/radar-desabastecimientos#datos">Qué significa cada columna</a></p>
+  </section>
+
+  <section id="buscar" class="buscador" aria-labelledby="titulo-buscar">
+    <h2 id="titulo-buscar">Busca un medicamento</h2>
+    <label for="q">Escribe el nombre, el principio activo o el código nacional que aparece en la caja.</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Por ejemplo, alopurinol" disabled>
+    <label class="casilla"><input id="solo" type="checkbox" disabled> Ver solo los que tienen problemas</label>
+  </section>
+
+  <section aria-labelledby="titulo-lista">
+    <h3 id="titulo-lista" class="titulo-lista" aria-live="polite">Cargando los datos…</h3>
+    <p id="nota" class="nota" hidden></p>
+    <ul id="lista" class="lista"></ul>
+    <button id="mas" type="button" hidden>Ver más</button>
+  </section>
+</main>
+
+<footer>
+  <p>Fuente: <a href="https://cima.aemps.es/">CIMA</a>, Agencia Española de Medicamentos y Productos Sanitarios. Datos del <span id="fecha">…</span>.</p>
+  <p>Proyecto independiente, sin relación con la AEMPS. La información no sustituye el consejo de tu médico o farmacéutico: no cambies ni dejes un tratamiento por tu cuenta.</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
