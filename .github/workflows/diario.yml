@@ -1,8 +1,13 @@
 name: Captura diaria
 
 on:
+  # A veces el servidor de GitHub no consigue conectar con CIMA. Hay cuatro intentos al
+  # día (horas UTC) y, cuando uno sale bien, los siguientes no hacen nada.
   schedule:
-    - cron: "17 18 * * *"   # 19:17 en invierno y 20:17 en verano, hora de Madrid
+    - cron: "17 9 * * *"
+    - cron: "17 13 * * *"
+    - cron: "17 17 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,9 +32,24 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m unittest
-      - run: python -m radar capturar
+      - name: Capturar
+        id: captura
+        run: |
+          if [ "$EVENTO" = schedule ] && grep -q ",$(TZ=Europe/Madrid date +%F)$" datos/episodios.csv; then
+            echo "La captura de hoy ya está hecha"
+          elif python -m radar capturar; then
+            echo "nueva=si" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENTO" = schedule ] && [ "$HORA" != "17 21 * * *" ]; then
+            echo "::warning::No se ha podido capturar. Se repetirá en el próximo intento."
+          else
+            exit 1
+          fi
+        env:
+          EVENTO: ${{ github.event_name }}
+          HORA: ${{ github.event.schedule }}
       # Primero se guarda el histórico: si falla la web, los datos del día no se pierden.
       - name: Guardar el histórico
+        if: steps.captura.outputs.nueva == 'si'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -37,8 +57,11 @@ jobs:
           git diff --cached --quiet || git commit -m "Captura del $(TZ=Europe/Madrid date +%F)"
           git push
       - run: python -m radar web
+        if: steps.captura.outputs.nueva == 'si'
       - uses: actions/upload-pages-artifact@v5
+        if: steps.captura.outputs.nueva == 'si'
         with:
           path: salida
       - id: publicar
+        if: steps.captura.outputs.nueva == 'si'
         uses: actions/deploy-pages@v5

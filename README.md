@@ -73,7 +73,7 @@ python -m unittest
 
 `python -m radar web --cache` rehace la web sin volver a descargar el catálogo.
 
-La captura diaria está en [`.github/workflows/diario.yml`](.github/workflows/diario.yml). Guarda el histórico en el repositorio y publica la web en GitHub Pages.
+La captura diaria está en [`.github/workflows/diario.yml`](.github/workflows/diario.yml). Guarda el histórico en el repositorio y publica la web en GitHub Pages. Hace hasta cuatro intentos al día, porque a veces los servidores de GitHub no consiguen conectar con CIMA. Si se pierde un día entero, las faltas cerradas se recuperan en la siguiente captura, porque CIMA las enseña durante seis meses. Solo se perderían los cambios de la fecha anunciada.
 
 ## Siguientes pasos
 
