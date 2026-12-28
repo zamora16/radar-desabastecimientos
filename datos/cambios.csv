@@ -523,3 +523,25 @@ fecha,cn,inicio,campo,antes,despues
 2026-12-28,685857,2026-12-09,fin_previsto,2026-12-28,
 2026-12-28,675494,2026-10-30,fin_previsto,2026-12-28,
 2026-12-28,716323,2026-08-26,fin_previsto,2026-12-28,
+2026-12-29,656124,2026-12-28,estado,,activo
+2026-12-29,673780,2026-12-28,estado,,activo
+2026-12-29,764992,2026-12-28,estado,,activo
+2026-12-29,731669,2026-12-28,estado,,activo
+2026-12-29,600716,2026-12-28,estado,,activo
+2026-12-29,667282,2026-12-28,estado,,activo
+2026-12-29,658977,2026-12-28,estado,,activo
+2026-12-29,726446,2026-12-16,tipo,5,10
+2026-12-29,726446,2026-12-16,observaciones,Existe/n otro/s medicamento/s con el mismo principio activo y para la misma vía de administración.,La AEMPS ha autorizado unidades por comercialización excepcional. Unidades acondicionadas en un idioma distinto al castellano.
+2026-12-29,711046,2026-03-16,tipo,9,7
+2026-12-29,711046,2026-03-16,observaciones,El titular de autorización de comercialización está realizando una distribución controlada al existir unidades limitadas.,Se puede solicitar como medicamento extranjero.
+2026-12-29,728933,2026-12-18,estado,activo,resuelto
+2026-12-29,728933,2026-12-18,fin,,2026-12-28
+2026-12-29,768068,2026-12-15,estado,activo,resuelto
+2026-12-29,768068,2026-12-15,fin,,2026-12-28
+2026-12-29,677138,2026-11-24,estado,activo,resuelto
+2026-12-29,677138,2026-11-24,fin,,2026-12-28
+2026-12-29,765647,2026-10-15,estado,activo,resuelto
+2026-12-29,765647,2026-10-15,fin,,2026-12-28
+2026-12-29,606965,2026-06-29,estado,activo,resuelto
+2026-12-29,606965,2026-06-29,fin,,2026-12-28
+2026-12-29,718743,2026-12-23,estado,activo,retirado
